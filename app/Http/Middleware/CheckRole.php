@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Auth\Middleware\Authenticate as Middleware;
+use Illuminate\Http\Request;
+use Closure;
+
+class CheckRole
+{
+    public function handle($request, Closure $next, $role)
+    {
+        if (!auth()->check() || auth()->user()->role !== $role) {
+            abort(403, 'Unauthorized');
+        }
+        return $next($request);
+    }
+}
